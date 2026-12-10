@@ -1,0 +1,226 @@
+/* THEME OVERRIDES | Tùy chỉnh màu giao diện sáng và tối */
+html {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #94A3B8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}
+
+html[data-theme="dark"] body {
+  color: #E2E8F0;
+  background-color: #0B1220;
+}
+
+html[data-theme="dark"] [class~="bg-white"],
+html[data-theme="dark"] [class~="bg-white/85"],
+html[data-theme="dark"] [class~="bg-white/95"] {
+  background-color: #111827 !important;
+}
+
+html[data-theme="dark"] [class~="bg-slate-50"],
+html[data-theme="dark"] [class~="bg-slate-50/70"] {
+  background-color: #0F172A !important;
+}
+
+html[data-theme="dark"] [class~="bg-slate-100"] {
+  background-color: #1E293B !important;
+}
+
+html[data-theme="dark"] [class~="bg-blue-50"],
+html[data-theme="dark"] [class~="bg-blue-50/40"],
+html[data-theme="dark"] [class~="bg-blue-50/50"],
+html[data-theme="dark"] [class~="bg-blue-50/70"],
+html[data-theme="dark"] [class~="bg-blue-50/90"] {
+  background-color: #172554 !important;
+}
+
+html[data-theme="dark"] [class~="bg-blue-100"] {
+  background-color: #1E3A8A !important;
+}
+
+html[data-theme="dark"] [class~="bg-navy-900"] {
+  background-color: #1E293B !important;
+}
+
+html[data-theme="dark"] [class~="bg-navy-950"] {
+  background-color: #0F172A !important;
+}
+
+html[data-theme="dark"] [class~="bg-sky-50/80"] {
+  background-color: #0B2942 !important;
+}
+
+html[data-theme="dark"] [class~="bg-blue-500/10"],
+html[data-theme="dark"] [class~="bg-blue-600/10"] {
+  background-color: rgb(37 99 235 / 20%) !important;
+}
+
+html[data-theme="dark"] [class~="bg-blue-600/25"],
+html[data-theme="dark"] [class~="bg-navy-900/10"],
+html[data-theme="dark"] [class~="bg-navy-900/5"] {
+  background-color: rgb(148 163 184 / 14%) !important;
+}
+
+html[data-theme="dark"] [class~="bg-sky-400/15"],
+html[data-theme="dark"] [class~="bg-sky-400/20"],
+html[data-theme="dark"] [class~="bg-sky-500/10"],
+html[data-theme="dark"] [class~="bg-sky-500/15"],
+html[data-theme="dark"] [class~="bg-sky-500/20"] {
+  background-color: rgb(56 189 248 / 16%) !important;
+}
+
+html[data-theme="dark"] [class~="text-navy-900"],
+html[data-theme="dark"] [class~="text-slate-900"],
+html[data-theme="dark"] [class~="text-slate-800"] {
+  color: #F1F5F9 !important;
+}
+
+html[data-theme="dark"] [class~="text-slate-700"] {
+  color: #CBD5E1 !important;
+}
+
+html[data-theme="dark"] [class~="text-slate-600"] {
+  color: #B6C2D2 !important;
+}
+
+html[data-theme="dark"] [class~="text-slate-500"] {
+  color: #94A3B8 !important;
+}
+
+html[data-theme="dark"] [class~="text-blue-600"] {
+  color: #60A5FA !important;
+}
+
+html[data-theme="dark"] [class~="text-blue-700"],
+html[data-theme="dark"] [class~="text-sky-700"] {
+  color: #93C5FD !important;
+}
+
+html[data-theme="dark"] [class~="hover:text-blue-700"]:hover,
+html[data-theme="dark"] [class~="hover:text-blue-800"]:hover,
+html[data-theme="dark"] [class~="hover:text-navy-900"]:hover {
+  color: #93C5FD !important;
+}
+
+html[data-theme="dark"] .nav-link.active {
+  color: #60A5FA !important;
+}
+
+html[data-theme="dark"] [class~="border-slate-100"],
+html[data-theme="dark"] [class~="border-slate-200"],
+html[data-theme="dark"] [class~="border-slate-200/80"],
+html[data-theme="dark"] [class~="border-slate-200/90"] {
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] [class~="border-blue-100"],
+html[data-theme="dark"] [class~="border-blue-200/80"] {
+  border-color: #1E40AF !important;
+}
+
+html[data-theme="dark"] [class~="border-sky-200/80"] {
+  border-color: #155E75 !important;
+}
+
+html[data-theme="dark"] [class~="border-navy-900"] {
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] [class~="hover:border-slate-300"]:hover {
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] [class~="divide-slate-200"] > * {
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] [class~="hover:bg-slate-50"]:hover,
+html[data-theme="dark"] [class~="hover:bg-slate-100"]:hover,
+html[data-theme="dark"] [class~="hover:bg-slate-200"]:hover,
+html[data-theme="dark"] [class~="hover:bg-blue-50/70"]:hover {
+  background-color: #1E293B !important;
+}
+
+html[data-theme="dark"] [class~="hover:bg-blue-50/60"]:hover {
+  background-color: #1E3A8A !important;
+}
+
+html[data-theme="dark"] [class~="hover:bg-navy-800"]:hover,
+html[data-theme="dark"] [class~="hover:bg-navy-900"]:hover {
+  background-color: #334155 !important;
+}
+
+.navbar-scrolled {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px -6px rgba(15, 23, 42, 0.08);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+html[data-theme] #navbar {
+  transition: padding 300ms ease, box-shadow 300ms ease, border-color 300ms ease, backdrop-filter 300ms ease;
+}
+
+html[data-theme="dark"] .navbar-scrolled {
+  background-color: rgb(15 23 42 / 92%) !important;
+  border-bottom-color: rgb(51 65 85 / 90%) !important;
+}
+
+#mobile-backdrop,
+#mobile-drawer {
+  top: var(--mobile-menu-top, 72px);
+}
+
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  color: #E2E8F0;
+  background-color: #0F172A;
+  border-color: #475569;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #94A3B8;
+}
+
+html[data-theme="dark"] option {
+  color: #E2E8F0;
+  background-color: #0F172A;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #0F172A;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #60A5FA;
+}
+
+html[data-theme="dark"] [data-theme-icon="light"],
+html[data-theme="light"] [data-theme-icon="dark"] {
+  display: none !important;
+}
