@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Về chúng tôi - An Tâm Kế Toán</title>
+  <meta name="description" content="Tìm hiểu về An Tâm Kế Toán, đơn vị cung cấp dịch vụ kế toán thuế, báo cáo tài chính và tư vấn doanh nghiệp cho SME & Startup." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#070B14',
+              900: '#0F172A',
+              800: '#1E293B',
+              700: '#1E3A8A',
+            },
+            brand: {
+              50: '#EFF6FF',
+              100: '#DBEAFE',
+              200: '#BFDBFE',
+              300: '#93C5FD',
+              400: '#38BDF8',
+              500: '#0284C7',
+              600: '#2563EB',
+              700: '#1D4ED8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1E293B;
+      background-color: #FFFFFF;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    :focus-visible {
+      outline: 2px solid #2563EB;
+      outline-offset: 3px;
+    }
+
+    .hero-pattern {
+      background-image: radial-gradient(rgba(37, 99, 235, 0.085) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .js .reveal {
+      opacity: 0;
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .js .reveal-up { transform: translateY(28px); }
+    .js .reveal-left { transform: translateX(-32px); }
+    .js .reveal-right { transform: translateX(32px); }
+    .js .reveal-scale { transform: scale(0.96); }
+
+    .js .reveal.is-visible {
+      opacity: 1;
+      transform: translate(0, 0) scale(1);
+    }
+
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+    .delay-500 { transition-delay: 500ms; }
+
+    .about-service-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s ease,
+                  border-color 0.3s ease;
+    }
+
+    .js .about-service-card.is-visible:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 40px -12px rgba(15, 23, 42, 0.16);
+      border-color: #2563EB;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        will-change: auto;
+      }
+
+      .about-service-card,
+      .js .about-service-card.is-visible:hover,
+      #mobile-drawer {
+        transition: none;
+      }
+
+      .js .about-service-card.is-visible:hover {
+        transform: none;
+        box-shadow: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js"></script>
+</head>
+<body class="antialiased">
+  <!-- ==========================================================================
+       HEADER & PRIMARY NAVIGATION | ĐẦU TRANG & ĐIỀU HƯỚNG CHÍNH
+       ========================================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 bg-white/85 backdrop-blur-md border-b border-slate-100">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-4">
+        <a href="index.html#top" class="flex items-center gap-3 rounded-xl" aria-label="An Tâm Kế Toán - Trang chủ">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-navy-900 to-blue-700 text-white shadow-md">
+            <i data-lucide="shield-check" class="h-6 w-6 text-sky-400"></i>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-display text-lg font-extrabold leading-none tracking-tight text-navy-900 sm:text-xl">An Tâm <span class="text-blue-600">Kế Toán</span></span>
+            <span class="mt-0.5 text-xs font-semibold uppercase tracking-wider text-slate-500">Đại Lý Thuế & Kế Toán</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation | Menu điều hướng trên máy tính -->
+        <nav class="hidden items-center gap-7 lg:flex" aria-label="Menu điều hướng chính">
+          <a href="about.html" aria-current="page" class="text-sm font-semibold text-blue-600">Về chúng tôi</a>
+          <a href="index.html#dich-vu" class="text-sm font-medium text-slate-700 transition-colors hover:text-blue-600">Dịch vụ</a>
+          <a href="index.html#uoc-tinh-phi" class="text-sm font-medium text-slate-700 transition-colors hover:text-blue-600">Ước tính phí</a>
+          <a href="index.html#quy-trinh" class="text-sm font-medium text-slate-700 transition-colors hover:text-blue-600">Quy trình</a>
+          <a href="index.html#bang-gia" class="text-sm font-medium text-slate-700 transition-colors hover:text-blue-600">Bảng giá</a>
+          <a href="index.html#hoi-dap" class="text-sm font-medium text-slate-700 transition-colors hover:text-blue-600">Hỏi đáp</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="index.html#lien-he" class="hidden items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md active:scale-95 sm:inline-flex">
+            Nhận tư vấn <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </a>
+          <button type="button" data-theme-toggle aria-label="Chuyển sang giao diện tối" title="Chuyển sang giao diện tối" aria-pressed="false"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-100">
+            <i data-lucide="moon" data-theme-icon="light" class="h-5 w-5" aria-hidden="true"></i>
+            <i data-lucide="sun" data-theme-icon="dark" class="h-5 w-5" aria-hidden="true"></i>
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false" aria-controls="mobile-drawer"
+            class="rounded-lg p-2 text-slate-700 hover:bg-slate-100 lg:hidden">
+            <span id="icon-menu-open" class="inline-flex items-center justify-center">
+              <i data-lucide="menu" class="h-6 w-6" aria-hidden="true"></i>
+            </span>
+            <span id="icon-menu-close" class="hidden items-center justify-center">
+              <i data-lucide="x" class="h-6 w-6" aria-hidden="true"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer & Backdrop | Ngăn kéo và lớp phủ trên điện thoại -->
+  <div id="mobile-backdrop" class="fixed inset-0 z-40 hidden bg-navy-950/50 backdrop-blur-sm lg:hidden" aria-hidden="true"></div>
+  <div id="mobile-drawer" inert aria-hidden="true" aria-label="Menu di động"
+    class="fixed bottom-0 right-0 z-50 flex w-full max-w-xs transform translate-x-full flex-col justify-between overflow-y-auto border-l border-slate-100 bg-white p-6 shadow-2xl transition-transform duration-300 ease-out lg:hidden">
+    <nav class="space-y-1.5" aria-label="Điều hướng trên điện thoại">
+      <a href="about.html" aria-current="page" class="mobile-nav-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Về chúng tôi</span>
+        <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400" aria-hidden="true"></i>
+      </a>
+      <a href="index.html#dich-vu" class="mobile-nav-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Dịch vụ cốt lõi</span>
+        <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400" aria-hidden="true"></i>
+      </a>
+      <a href="index.html#uoc-tinh-phi" class="mobile-nav-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Ước tính phí kế toán</span>
+        <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400" aria-hidden="true"></i>
+      </a>
+      <a href="index.html#quy-trinh" class="mobile-nav-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Quy trình 4 bước</span>
+        <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400" aria-hidden="true"></i>
+      </a>
+      <a href="index.html#bang-gia" class="mobile-nav-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Bảng giá dịch vụ</span>
+        <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400" aria-hidden="true"></i>
+      </a>
+      <a href="index.html#hoi-dap" class="mobile-nav-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Câu hỏi thường gặp</span>
+        <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400" aria-hidden="true"></i>
+      </a>
+      <a href="index.html#lien-he" class="mobile-nav-link flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slate-700 hover:bg-blue-50/70 hover:text-blue-600">
+        <span>Liên hệ tư vấn</span>
+        <i data-lucide="chevron-right" class="h-4 w-4 text-slate-400" aria-hidden="true"></i>
+      </a>
+    </nav>
+
+    <div class="space-y-3 border-t border-slate-100 pt-6">
+      <a href="index.html#lien-he" class="mobile-nav-link flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 font-semibold text-white shadow-md">
+        <span>Đăng ký tư vấn ngay</span>
+        <i data-lucide="arrow-right" class="h-4 w-4" aria-hidden="true"></i>
+      </a>
+      <a href="tel:0909888686" class="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-50 px-5 py-3 font-semibold text-navy-900">
+        <i data-lucide="phone" class="h-4 w-4 text-blue-600" aria-hidden="true"></i>
+        <span>0909 888 686</span>
+      </a>
+    </div>
+  </div>
+
+  <main>
+    <!-- ==========================================================================
+         1. ABOUT HERO | PHẦN GIỚI THIỆU ĐẦU TRANG
+         ========================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-r from-navy-950 via-navy-900 to-navy-700 px-4 pb-16 pt-32 text-white sm:px-6 sm:pb-20 sm:pt-36 lg:px-8">
+      <div class="pointer-events-none absolute inset-0 opacity-15 bg-[radial-gradient(#38BDF8_1px,transparent_1px)] [background-size:20px_20px]" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <nav class="mb-8 text-sm text-slate-300 reveal reveal-up" aria-label="Breadcrumb">
+          <a href="index.html#top" class="hover:text-white">Trang chủ</a>
+          <span class="mx-2 text-slate-500" aria-hidden="true">/</span>
+          <span class="font-medium text-white" aria-current="page">Về chúng tôi</span>
+        </nav>
+        <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+          <div class="reveal reveal-left">
+            <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-sky-300">
+              <i data-lucide="building-2" class="h-4 w-4"></i>
+              Công ty dịch vụ kế toán & đại lý thuế
+            </p>
+            <h1 class="max-w-3xl font-display text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+              Kế toán, thuế và <span class="text-sky-400">hỗ trợ doanh nghiệp</span> trên cùng một hành trình
+            </h1>
+            <p class="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+              An Tâm Kế Toán hỗ trợ SME và Startup từ kê khai thuế định kỳ, lập báo cáo tài chính đến rà soát sổ sách, tiền lương - BHXH và giải trình thuế. Phạm vi công việc được thống nhất theo hồ sơ và nhu cầu thực tế của từng doanh nghiệp.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="index.html#lien-he" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-semibold text-white shadow-lg shadow-blue-950/30 transition hover:bg-blue-500">
+                Trao đổi nhu cầu <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </a>
+              <a href="#dich-vu-an-tam" class="inline-flex items-center gap-2 rounded-xl border border-white/20 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10">
+                Khám phá dịch vụ <i data-lucide="arrow-down" class="h-4 w-4"></i>
+              </a>
+            </div>
+          </div>
+
+          <aside class="rounded-3xl border border-white/10 bg-white/[0.07] p-6 shadow-2xl backdrop-blur sm:p-8 reveal reveal-right delay-100" aria-label="Thông tin công ty">
+            <p class="text-sm font-semibold uppercase tracking-wider text-sky-300">Hỗ trợ xuyên suốt</p>
+            <h2 class="mt-3 font-display text-2xl font-bold text-white">Từ hồ sơ đầu vào đến báo cáo cuối kỳ</h2>
+            <ul class="mt-7 space-y-4">
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-400/15 text-sky-300"><i data-lucide="check" class="h-4 w-4"></i></span>
+                <span class="text-sm leading-6 text-slate-200">Kiểm tra chứng từ, hóa đơn và tình trạng sổ sách</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-400/15 text-sky-300"><i data-lucide="check" class="h-4 w-4"></i></span>
+                <span class="text-sm leading-6 text-slate-200">Kê khai thuế định kỳ, theo dõi nghĩa vụ và thời hạn</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-400/15 text-sky-300"><i data-lucide="check" class="h-4 w-4"></i></span>
+                <span class="text-sm leading-6 text-slate-200">Lập báo cáo tài chính, quyết toán và bàn giao hồ sơ</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-400/15 text-sky-300"><i data-lucide="check" class="h-4 w-4"></i></span>
+                <span class="text-sm leading-6 text-slate-200">Tư vấn và đại diện giải trình theo phạm vi dịch vụ</span>
+              </li>
+            </ul>
+            <div class="mt-8 border-t border-white/10 pt-5">
+              <p class="text-sm text-slate-400">Địa chỉ văn phòng</p>
+              <p class="mt-1 flex gap-2 text-sm leading-6 text-white">
+                <i data-lucide="map-pin" class="mt-1 h-4 w-4 shrink-0 text-sky-300"></i>
+                Tầng 8, Tòa nhà Pearl Plaza, 561A Điện Biên Phủ, TP. Hồ Chí Minh
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         2. COMPANY HIGHLIGHTS | CÁC ĐIỂM NỔI BẬT
+         ========================================================================== -->
+    <section class="border-b border-slate-200 bg-white px-4 py-8 sm:px-6 lg:px-8">
+      <div class="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div class="px-4 py-5 text-center reveal reveal-up sm:py-2">
+          <p class="font-display text-3xl font-extrabold text-blue-700"><span data-counter="500" data-suffix="+">500+</span></p>
+          <p class="mt-1 text-sm font-medium text-slate-600">doanh nghiệp đồng hành</p>
+        </div>
+        <div class="px-4 py-5 text-center reveal reveal-up delay-100 sm:py-2">
+          <p class="font-display text-3xl font-extrabold text-blue-700"><span data-counter="12" data-suffix="+">12+</span></p>
+          <p class="mt-1 text-sm font-medium text-slate-600">năm kinh nghiệm thực chiến</p>
+        </div>
+        <div class="px-4 py-5 text-center reveal reveal-up delay-200 sm:py-2">
+          <p class="font-display text-3xl font-extrabold text-blue-700"><span data-counter="4" data-suffix=" bước">4 bước</span></p>
+          <p class="mt-1 text-sm font-medium text-slate-600">triển khai rõ ràng, có đầu việc</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. COMPANY PROFILE | GIỚI THIỆU CÔNG TY & THÔNG TIN PHÁP LÝ
+         ========================================================================== -->
+    <section class="px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div class="reveal reveal-left">
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">Về An Tâm Kế Toán</p>
+          <h2 class="mt-4 font-display text-3xl font-extrabold leading-tight text-navy-900 sm:text-4xl">Một đầu mối cho công việc kế toán và nghĩa vụ thuế</h2>
+          <p class="mt-5 leading-8 text-slate-600">
+            Doanh nghiệp cần số liệu đủ rõ để quản lý hoạt động, đồng thời cần hoàn thành đúng các công việc kế toán - thuế theo kỳ. An Tâm tập trung kết nối hai nhu cầu đó bằng dịch vụ phù hợp quy mô, lĩnh vực và tình trạng hồ sơ của doanh nghiệp.
+          </p>
+          <p class="mt-4 leading-8 text-slate-600">
+            Đội ngũ hỗ trợ các doanh nghiệp thuộc lĩnh vực thương mại, sản xuất, xây dựng và xuất nhập khẩu; từ Startup mới thành lập đến SME đang vận hành ổn định.
+          </p>
+        </div>
+        <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-8 reveal reveal-right delay-100">
+          <div class="flex items-center gap-3 border-b border-slate-200 pb-5">
+            <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white"><i data-lucide="badge-check" class="h-6 w-6"></i></span>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-blue-700">Thông tin pháp lý</p>
+              <h3 class="mt-1 font-display text-lg font-bold text-navy-900">Công Ty TNHH Dịch Vụ Kế Toán & Đại Lý Thuế An Tâm</h3>
+            </div>
+          </div>
+          <dl class="mt-5 grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl bg-white p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Mã số thuế</dt>
+              <dd class="mt-1 font-semibold text-navy-900">0316892451</dd>
+            </div>
+            <div class="rounded-xl bg-white p-4">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Chứng chỉ đại lý thuế</dt>
+              <dd class="mt-1 font-semibold text-navy-900">1248/GXN-CT</dd>
+            </div>
+            <div class="rounded-xl bg-white p-4 sm:col-span-2">
+              <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Trụ sở</dt>
+              <dd class="mt-1 leading-6 text-navy-900">Tầng 8, Tòa nhà Pearl Plaza, 561A Điện Biên Phủ, Phường Thạnh Mỹ Tây, TP. Hồ Chí Minh</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. CORE SERVICES | CÁC DỊCH VỤ CHÍNH
+         ========================================================================== -->
+    <section id="dich-vu-an-tam" class="scroll-mt-24 bg-slate-50 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12 grid gap-5 md:grid-cols-[1fr_0.8fr] md:items-end reveal reveal-up">
+          <div>
+            <p class="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">Năng lực dịch vụ</p>
+            <h2 class="mt-4 max-w-2xl font-display text-3xl font-extrabold text-navy-900 sm:text-4xl">Hỗ trợ theo từng đầu việc cụ thể</h2>
+          </div>
+          <p class="leading-7 text-slate-600">Có thể lựa chọn từng hạng mục hoặc trao đổi phương án kế toán thuế trọn gói theo quy mô và nhu cầu thực tế.</p>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <article class="about-service-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm reveal reveal-up">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><i data-lucide="calculator" class="h-5 w-5"></i></span>
+            <h3 class="mt-4 font-display text-lg font-bold text-navy-900">Kế toán thuế trọn gói</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Kiểm tra hóa đơn đầu vào/đầu ra, kê khai thuế GTGT, TNCN, tạm tính TNDN và hạch toán sổ sách định kỳ.</p>
+          </article>
+          <article class="about-service-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm reveal reveal-up delay-100">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><i data-lucide="file-spreadsheet" class="h-5 w-5"></i></span>
+            <h3 class="mt-4 font-display text-lg font-bold text-navy-900">Báo cáo tài chính cuối năm</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Lập báo cáo tài chính, quyết toán thuế năm và hoàn thiện hệ thống sổ kế toán theo hồ sơ doanh nghiệp.</p>
+          </article>
+          <article class="about-service-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm reveal reveal-up delay-200">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><i data-lucide="building-2" class="h-5 w-5"></i></span>
+            <h3 class="mt-4 font-display text-lg font-bold text-navy-900">Thành lập doanh nghiệp</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Tư vấn loại hình, mã ngành, vốn điều lệ và hỗ trợ thủ tục giấy phép, chữ ký số, hóa đơn điện tử, khai thuế ban đầu.</p>
+          </article>
+          <article class="about-service-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm reveal reveal-up delay-300">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><i data-lucide="search-check" class="h-5 w-5"></i></span>
+            <h3 class="mt-4 font-display text-lg font-bold text-navy-900">Soát xét sổ sách</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Rà soát chứng từ, đối chiếu sổ kế toán với tờ khai thuế, nhận diện sai lệch và hỗ trợ hoàn thiện hồ sơ.</p>
+          </article>
+          <article class="about-service-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm reveal reveal-up delay-400">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><i data-lucide="users" class="h-5 w-5"></i></span>
+            <h3 class="mt-4 font-display text-lg font-bold text-navy-900">Tiền lương & BHXH</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Hỗ trợ hồ sơ tham gia BHXH, tăng/giảm lao động, chế độ bảo hiểm, thang bảng lương và tính lương hàng tháng.</p>
+          </article>
+          <article class="about-service-card rounded-2xl border border-slate-200 bg-white p-6 shadow-sm reveal reveal-up delay-500">
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-700"><i data-lucide="scale" class="h-5 w-5"></i></span>
+            <h3 class="mt-4 font-display text-lg font-bold text-navy-900">Giải trình & quyết toán thuế</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Đại diện doanh nghiệp làm việc, giải trình số liệu với cơ quan thuế theo phạm vi dịch vụ đã thống nhất.</p>
+          </article>
+        </div>
+        <div class="mt-8 text-center">
+          <a href="index.html#dich-vu" class="inline-flex items-center gap-2 font-semibold text-blue-700 hover:text-blue-800 reveal reveal-up">
+            Xem chi tiết dịch vụ và đầu việc <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. FOUR-STEP WORKFLOW | QUY TRÌNH LÀM VIỆC 4 BƯỚC
+         ========================================================================== -->
+    <section id="quy-trinh-an-tam" class="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mx-auto max-w-3xl text-center reveal reveal-up">
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">Cách chúng tôi làm việc</p>
+          <h2 class="mt-4 font-display text-3xl font-extrabold text-navy-900 sm:text-4xl">4 bước, rõ đầu việc và cách phối hợp</h2>
+          <p class="mt-4 leading-7 text-slate-600">Doanh nghiệp nắm được hồ sơ cần chuẩn bị, phương án thực hiện và kết quả bàn giao ở từng giai đoạn.</p>
+        </div>
+        <ol class="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          <li class="rounded-2xl border border-slate-200 bg-white p-6 reveal reveal-up">
+            <span class="font-display text-sm font-extrabold tracking-widest text-blue-600">BƯỚC 01</span>
+            <h3 class="mt-3 font-display text-lg font-bold text-navy-900">Tiếp nhận hồ sơ</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Tìm hiểu nhu cầu và rà soát sơ bộ hóa đơn, tờ khai, sổ sách hiện có.</p>
+          </li>
+          <li class="rounded-2xl border border-slate-200 bg-white p-6 reveal reveal-up delay-100">
+            <span class="font-display text-sm font-extrabold tracking-widest text-blue-600">BƯỚC 02</span>
+            <h3 class="mt-3 font-display text-lg font-bold text-navy-900">Thống nhất phương án</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Đề xuất phạm vi công việc, hồ sơ cần cung cấp và báo giá trước khi triển khai.</p>
+          </li>
+          <li class="rounded-2xl border border-slate-200 bg-white p-6 reveal reveal-up delay-200">
+            <span class="font-display text-sm font-extrabold tracking-widest text-blue-600">BƯỚC 03</span>
+            <h3 class="mt-3 font-display text-lg font-bold text-navy-900">Thực hiện định kỳ</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Tiếp nhận chứng từ, hạch toán, kê khai và cập nhật tiến độ theo thỏa thuận.</p>
+          </li>
+          <li class="rounded-2xl border border-slate-200 bg-white p-6 reveal reveal-up delay-300">
+            <span class="font-display text-sm font-extrabold tracking-widest text-blue-600">BƯỚC 04</span>
+            <h3 class="mt-3 font-display text-lg font-bold text-navy-900">Báo cáo & bàn giao</h3>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Gửi báo cáo, hoàn thiện hồ sơ cuối kỳ và hỗ trợ giải trình theo phạm vi dịch vụ.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         6. CONTACT CALL TO ACTION | KÊU GỌI LIÊN HỆ
+         ========================================================================== -->
+    <section class="bg-blue-50/70 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+      <div class="relative isolate mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 overflow-hidden rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-700 px-6 py-10 text-white sm:px-10 lg:flex-row lg:items-center lg:px-14 lg:py-12">
+        <div class="pointer-events-none absolute inset-0 opacity-15 bg-[radial-gradient(#38BDF8_1px,transparent_1px)] [background-size:20px_20px]" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-2xl reveal reveal-left">
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-sky-400">Bắt đầu từ nhu cầu của bạn</p>
+          <h2 class="mt-3 font-display text-2xl font-extrabold sm:text-3xl">Cần rà soát hồ sơ hay tìm dịch vụ kế toán định kỳ?</h2>
+          <p class="mt-3 leading-7 text-slate-300">Gửi thông tin doanh nghiệp và nhu cầu cần hỗ trợ để được trao đổi về phạm vi công việc phù hợp.</p>
+        </div>
+        <a href="index.html#lien-he" class="relative z-10 inline-flex shrink-0 items-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-semibold text-white transition hover:bg-blue-500 reveal reveal-right delay-100">
+          Liên hệ An Tâm <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER | CHÂN TRANG: THÔNG TIN CÔNG TY & LIÊN KẾT NHANH
+       ========================================================================== -->
+  <footer class="border-t border-white/10 bg-navy-950 py-12 text-slate-300">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+      <div class="sm:col-span-2 lg:col-span-2 reveal reveal-up">
+        <a href="index.html#top" class="flex items-center gap-3" aria-label="An Tâm Kế Toán - Trang chủ">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-navy-800 to-blue-700 text-white"><i data-lucide="shield-check" class="h-6 w-6 text-sky-400"></i></span>
+          <span><span class="block font-display text-lg font-extrabold text-white">An Tâm <span class="text-sky-400">Kế Toán</span></span><span class="text-xs uppercase tracking-wider text-slate-400">Đại Lý Thuế & Kế Toán</span></span>
+        </a>
+        <p class="mt-4 max-w-md text-sm leading-6 text-slate-400">Kế toán thuế, báo cáo tài chính, tư vấn doanh nghiệp và hỗ trợ giải trình thuế tại TP. Hồ Chí Minh.</p>
+        <p class="mt-4 text-sm text-slate-300">MST: 0316892451 <span class="mx-2 text-slate-600">|</span> Chứng chỉ ĐLT: 1248/GXN-CT</p>
+      </div>
+      <div class="reveal reveal-up delay-100">
+        <h2 class="font-display font-bold text-white">Khám phá</h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li><a href="#dich-vu-an-tam" class="hover:text-sky-400">Dịch vụ của An Tâm</a></li>
+          <li><a href="#quy-trinh-an-tam" class="hover:text-sky-400">Quy trình làm việc</a></li>
+          <li><a href="index.html#bang-gia" class="hover:text-sky-400">Bảng giá</a></li>
+          <li><a href="index.html#hoi-dap" class="hover:text-sky-400">Câu hỏi thường gặp</a></li>
+        </ul>
+      </div>
+      <div class="reveal reveal-up delay-200">
+        <h2 class="font-display font-bold text-white">Liên hệ</h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li><a href="tel:0909888686" class="hover:text-sky-400">0909 888 686</a></li>
+          <li><a href="mailto:tuvan@antamketoan.vn" class="hover:text-sky-400">tuvan@antamketoan.vn</a></li>
+          <li class="leading-6 text-slate-400">Pearl Plaza, 561A Điện Biên Phủ, TP. Hồ Chí Minh</li>
+        </ul>
+      </div>
+      <p class="border-t border-white/10 pt-5 text-xs text-slate-500 sm:col-span-2 lg:col-span-4">© 2026 Công Ty TNHH Dịch Vụ Kế Toán & Đại Lý Thuế An Tâm. Bảo lưu mọi quyền.</p>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MOBILE MENU & ICON INITIALIZATION | MENU DI ĐỘNG & KHỞI TẠO BIỂU TƯỢNG
+       ========================================================================== -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    const menuButton = document.getElementById('mobile-menu-btn');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const mobileBackdrop = document.getElementById('mobile-backdrop');
+    const menuOpenIcon = document.getElementById('icon-menu-open');
+    const menuCloseIcon = document.getElementById('icon-menu-close');
+
+    const updateNavbarOnScroll = () => {
+      const isScrolled = window.scrollY > 28;
+      navbar.classList.toggle('navbar-scrolled', isScrolled);
+      navbar.classList.toggle('py-3', isScrolled);
+      navbar.classList.toggle('py-4', !isScrolled);
+    };
+
+    window.addEventListener('scroll', updateNavbarOnScroll, { passive: true });
+    updateNavbarOnScroll();
+
+    function setMobileMenuOpen(isOpen, restoreFocus = false) {
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Đóng menu' : 'Mở menu');
+      mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      mobileDrawer.inert = !isOpen;
+      mobileBackdrop.classList.toggle('hidden', !isOpen);
+      mobileDrawer.classList.toggle('translate-x-full', !isOpen);
+      menuOpenIcon.classList.toggle('hidden', isOpen);
+      menuOpenIcon.classList.toggle('inline-flex', !isOpen);
+      menuCloseIcon.classList.toggle('hidden', !isOpen);
+      menuCloseIcon.classList.toggle('inline-flex', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+
+      if (restoreFocus && !isOpen) {
+        menuButton.focus();
+      }
+    }
+
+    // Cập nhật trạng thái menu di động để đồng bộ với khả năng hỗ trợ truy cập.
+    menuButton.addEventListener('click', () => {
+      const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
+      setMobileMenuOpen(!isExpanded);
+    });
+
+    mobileBackdrop.addEventListener('click', () => setMobileMenuOpen(false));
+
+    mobileDrawer.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => setMobileMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMobileMenuOpen(false, true);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.matchMedia('(min-width: 1024px)').matches) {
+        setMobileMenuOpen(false);
+      }
+    }, { passive: true });
+
+    function animateCounter(counter) {
+      const target = Number(counter.dataset.counter);
+      const suffix = counter.dataset.suffix || '';
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        counter.textContent = `${target}${suffix}`;
+        return;
+      }
+
+      const duration = 1600;
+      const start = performance.now();
+
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        counter.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          counter.textContent = `${target}${suffix}`;
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            const counter = entry.target.querySelector('[data-counter]');
+            if (counter && !counter.dataset.animated) {
+              counter.dataset.animated = 'true';
+              animateCounter(counter);
+            }
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+      revealElements.forEach(element => revealObserver.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add('is-visible'));
+    }
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
